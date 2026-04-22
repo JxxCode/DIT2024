@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        main {
+            background-color: rgb(184, 133, 226);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+            flex-direction: column;
+            
+        }
+
+        #Btn {
+            margin-top: 5rem;
+            padding: 2rem 4rem;
+            border-radius: 10rem;
+            box-shadow: -1px 6px 9px 0px #0000005e;
+            font-size: 20px;
+        
+            
+
+            &:hover {
+                background-color: rgb(189, 80, 189);
+                color: white;
+
+            }
+        }
+
+        .Output{
+            padding: 5em 15em;
+            background-color: rgb(71, 38, 99);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 2rem;
+            text-transform: uppercase;
+            box-shadow: -1px 6px 9px 0px #0000005e;
+            color: aliceblue;
+
+        }
+
+        #msgTxt {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        
+
+        
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="Output">
+        <h1 id="msgTxt">Less than 5</h1>
+        <h1 id="counterTxt">0</h1>
+        </div>
+
+        <div>
+            <button onclick="clickHandler()" id="Btn">Click Me</button>
+            <button onclick="resetBtn()" id="Btn">Rest</button>
+        </div>
+        
+
+    </main>
+
+    <script>
+        let ClickCounter = 0
+        const messageTxt = document.querySelector("#msgTxt");
+        const counterTxt = document.querySelector("#counterTxt");
+
+        function clickHandler() {
+            ClickCounter++;
+            counterTxt.innerHTML = ClickCounter;
+            if (ClickCounter <= 5) {
+                messageTxt.innerHTML = "Less than 5";
+            }
+            else if (ClickCounter >= 6 && ClickCounter <= 10) {
+                messageTxt.innerHTML = "Less than 10";
+            }
+            else if (ClickCounter >= 11 && ClickCounter <= 15) {
+                messageTxt.innerHTML = "More Than 10";
+            }
+
+            else {
+                messageTxt.innerHTML = "Maximum Clicks";
+            }
+        }
+
+        function resetBtn(){
+            ClickCounter=0;
+            counterTxt.innerHTML=ClickCounter;
+            messageTxt.innerHTML= "Less than 5";
+        }
+
+    </script>
+
+</body>
+
+</html>
